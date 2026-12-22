@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-serif: 'Fraunces', 'DM Serif Display', 'Cormorant Garamond', 'Newsreader', Georgia, serif;
@@ -22,6 +23,22 @@
   --line: rgba(26, 26, 26, 0.08);
   --line-strong: rgba(26, 26, 26, 0.2);
   --alert-bg: #fff1f2;
+  --scrollbar-track: #f8f7f4;
+  --scrollbar-thumb: rgba(26, 26, 26, 0.2);
+  --scrollbar-thumb-hover: #1a1a1a;
+}
+
+.dark {
+  --bg: #0f0f12;
+  --ink: #f3f2ee;
+  --accent: #a78bfa;
+  --ink-muted: rgba(243, 242, 238, 0.65);
+  --line: rgba(243, 242, 238, 0.1);
+  --line-strong: rgba(243, 242, 238, 0.22);
+  --alert-bg: rgba(136, 19, 55, 0.25);
+  --scrollbar-track: #0f0f12;
+  --scrollbar-thumb: rgba(243, 242, 238, 0.22);
+  --scrollbar-thumb-hover: rgba(243, 242, 238, 0.5);
 }
 
 body {
@@ -31,6 +48,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 /* Variation 3 Editorial & Display Typography */
@@ -70,7 +88,24 @@ body {
   font-feature-settings: "liga" 1, "kern" 1;
   letter-spacing: -0.015em;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--ink);
+}
+
+/* Dark mode markdown legibility inside AI chat */
+.dark .markdown-content {
+  color: #f3f2ee;
+}
+.dark .markdown-content strong,
+.dark .markdown-content h1,
+.dark .markdown-content h2,
+.dark .markdown-content h3,
+.dark .markdown-content h4 {
+  color: #ffffff;
+}
+.dark .markdown-content code {
+  background-color: rgba(243, 242, 238, 0.1);
+  color: #e9d5ff;
+  padding: 0.1rem 0.3rem;
 }
 
 /* Custom Editorial / Variation 3 Scrollbar */
@@ -79,12 +114,12 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8f7f4;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(26, 26, 26, 0.2);
+  background: var(--scrollbar-thumb);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1a1a1a;
+  background: var(--scrollbar-thumb-hover);
 }
 
